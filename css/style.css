@@ -16,8 +16,8 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}[data-reveal]{opacity:1;transform:none}}
 .hero-note{cursor:pointer;transition:transform .25s,box-shadow .25s}.hero-note:hover,.hero-note.is-pinned{transform:rotate(0) translateY(-4px);box-shadow:0 12px 25px #2036282a}.hero-note:focus-visible{outline:2px solid var(--green);outline-offset:4px}
 a:focus-visible,button:focus-visible{outline:2px solid #b38d21;outline-offset:4px}
-.hero{background-image:linear-gradient(90deg,rgba(247,245,237,.98) 0%,rgba(247,245,237,.94) 38%,rgba(247,245,237,.70) 100%),url("../images/a%CC%89nh%202.jpg");background-size:cover;background-position:center 48%}
-.about{background-image:linear-gradient(90deg,rgba(247,245,237,.97) 0%,rgba(247,245,237,.90) 50%,rgba(247,245,237,.74) 100%),url("../images/a%CC%89nh%203.jpg");background-size:cover;background-position:center 43%}
+.hero{background-image:linear-gradient(90deg,rgba(247,245,237,.98) 0%,rgba(247,245,237,.94) 38%,rgba(247,245,237,.70) 100%),url("../images/anh2.jpg");background-size:cover;background-position:center 48%}
+.about{background-image:linear-gradient(90deg,rgba(247,245,237,.97) 0%,rgba(247,245,237,.90) 50%,rgba(247,245,237,.74) 100%),url("../images/anh3.jpg");background-size:cover;background-position:center 43%}
 .profile-card dd a{color:var(--forest);text-decoration:underline;text-decoration-color:#b6a368;text-underline-offset:3px}
 .lab-title-link{position:relative;display:inline-block;color:inherit;transition:transform .22s,color .22s}
 .lab-title-link::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:2px;background:currentColor;transition:right .25s ease}
@@ -26,12 +26,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #b38d21;outline-offset:4p
 .lab-title-link:hover{transform:translateX(3px)}
 .lab-title-link:hover::after,.lab-title-link:focus-visible::after{right:0}
 .lab-title-link:hover .title-arrow,.lab-title-link:focus-visible .title-arrow{opacity:1;transform:translate(0,0)}
-@media(max-width:680px){.hero{background-image:linear-gradient(90deg,rgba(247,245,237,.97),rgba(247,245,237,.82)),url("../images/a%CC%89nh%202.jpg");background-position:58% center}.about{background-image:linear-gradient(90deg,rgba(247,245,237,.95),rgba(247,245,237,.83)),url("../images/a%CC%89nh%203.jpg");background-position:55% center}}
+@media(max-width:680px){.hero{background-image:linear-gradient(90deg,rgba(247,245,237,.97),rgba(247,245,237,.82)),url("../images/anh2.jpg");background-position:58% center}.about{background-image:linear-gradient(90deg,rgba(247,245,237,.95),rgba(247,245,237,.83)),url("../images/anh3.jpg");background-position:55% center}}
 .brand-logo{display:block;width:44px;height:36px;object-fit:contain;flex:0 0 auto}
-.journey{background-image:linear-gradient(rgba(240,239,229,.87),rgba(240,239,229,.90)),url("../images/a%CC%89nh%204.jpg");background-size:cover;background-position:center 48%}
+.journey{background-image:linear-gradient(rgba(240,239,229,.87),rgba(240,239,229,.90)),url("../images/anh4.jpg");background-size:cover;background-position:center 48%}
 .hero-motion-track{position:absolute;inset:0;z-index:4;transform-origin:50% 50%;pointer-events:none;animation:hero-orbit 38s linear infinite}
 .hero-motion-track .sticker,.hero-motion-track .hero-spark,.hero-motion-track .hero-note{animation:hero-counter-orbit 38s linear infinite}
 .hero-motion-track .hero-note{pointer-events:auto}
 @keyframes hero-orbit{to{transform:rotate(1turn)}}
 @keyframes hero-counter-orbit{to{rotate:-1turn}}
-@media(max-width:680px){.journey{background-image:linear-gradient(rgba(240,239,229,.93),rgba(240,239,229,.93)),url("../images/a%CC%89nh%204.jpg");background-position:52% center}}
+@media(max-width:680px){.journey{background-image:linear-gradient(rgba(240,239,229,.93),rgba(240,239,229,.93)),url("../images/anh4.jpg");background-position:52% center}}
