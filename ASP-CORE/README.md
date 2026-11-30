@@ -62,7 +62,7 @@ Mở URL localhost được in trong terminal; route mặc định là danh sác
 
 Báo cáo Word nằm tại [`Report/BaiTap_CaNhan_ASP_CORE_LMS.docx`](Report/BaiTap_CaNhan_ASP_CORE_LMS.docx). Ảnh rời trong `Report/images/`; các ảnh minh chứng khác được nhúng trong báo cáo.
 
-Báo cáo ghi nhận website Somee tại [uehptudw31241027692.somee.com](http://uehptudw31241027692.somee.com/). Khi hosting không khả dụng, chạy local theo hướng dẫn trên.
+Báo cáo ghi nhận website Somee tại [uehptudw31241027692.somee.com](http://uehptudw31241027692.somee.com/). Kiểm tra ngày 30/11/2026 cho thấy URL phản hồi HTTP 200 nhưng đang hiển thị HAT Cinema, chưa phải phiên bản HIEU CINEMA trong source này. Vì vậy bản source hiện tại chỉ được xác nhận chạy local; cần publish lại lên Somee để cập nhật website.
 
 Repository: https://github.com/Hieuthuba120306/JavaScript-Labs
 
