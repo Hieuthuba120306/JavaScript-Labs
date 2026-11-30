@@ -1,0 +1,19 @@
+@model _31241025394_DuongTrungHieu.Models.Movie
+@{
+    ViewData["Title"] = Model.Title;
+}
+<div class="cinema-page detail-page">
+    <a class="back-link" asp-action="Index">← Tất cả phim</a>
+    <article class="detail-layout">
+        <div class="detail-poster-wrap"><img class="detail-poster" src="@(string.IsNullOrWhiteSpace(Model.PicturePath) ? "/images/no-image.jpg" : Model.PicturePath)" alt="Poster @Model.Title" /></div>
+        <div class="detail-copy">
+            <p class="eyebrow">HIEU CINEMA · PHIM ĐANG CHIẾU</p>
+            <h1>@Model.Title</h1>
+            <div class="detail-meta"><span class="rating">★ @Model.Rated.ToString("0.0")</span><span>@(Model.GenreObj?.Name ?? Model.Genre)</span><span>@Model.ReleaseDate.ToString("dd/MM/yyyy")</span></div>
+            <p class="detail-summary">@Model.Summary</p>
+            <div class="detail-price-label">Giá vé</div><div class="detail-price">@Model.Price.ToString("N0") <small>đ / vé</small></div>
+            <div class="hero-actions"><a class="button button-primary" asp-action="AddToCart" asp-route-id="@Model.ID">Mua vé <span aria-hidden="true">→</span></a><a class="button button-quiet" asp-action="Index">Quay lại danh sách</a></div>
+            <div class="detail-admin"><a asp-action="Edit" asp-route-id="@Model.ID">Chỉnh sửa phim</a><a asp-action="Delete" asp-route-id="@Model.ID">Xóa phim</a></div>
+        </div>
+    </article>
+</div>

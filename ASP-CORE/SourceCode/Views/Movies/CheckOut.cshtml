@@ -1,0 +1,21 @@
+@model _31241025394_DuongTrungHieu.Models.ShippingDetail
+@{
+    ViewBag.Title = "Thanh toán";
+}
+<div class="cinema-page commerce-page checkout-page">
+    <div class="section-heading commerce-heading"><div><p class="eyebrow">BƯỚC CUỐI</p><h1>Thông tin đặt vé</h1></div><span class="step-label">01 <i>/ 01</i></span></div>
+    <div class="checkout-panel">
+        <div class="checkout-intro"><h2>Hoàn tất đơn hàng</h2><p>Điền thông tin liên hệ để nhận xác nhận đặt vé.</p></div>
+        <form asp-action="Checkout" method="post" class="checkout-form">
+            <div asp-validation-summary="All" class="validation-summary"></div>
+            <div class="form-field"><label asp-for="Name" class="form-label">Họ và tên</label><input asp-for="Name" class="form-control" autocomplete="name" placeholder="Nhập họ tên" /><span asp-validation-for="Name" class="field-error"></span></div>
+            <div class="form-field"><label asp-for="Email" class="form-label">Email</label><input asp-for="Email" class="form-control" autocomplete="email" placeholder="name@example.com" /><span asp-validation-for="Email" class="field-error"></span></div>
+            <div class="form-field"><label asp-for="Mobile" class="form-label">Số điện thoại</label><input asp-for="Mobile" class="form-control" autocomplete="tel" placeholder="Nhập số điện thoại" /><span asp-validation-for="Mobile" class="field-error"></span></div>
+            <div class="form-field"><label asp-for="Address" class="form-label">Địa chỉ</label><input asp-for="Address" class="form-control" autocomplete="street-address" placeholder="Nhập địa chỉ" /><span asp-validation-for="Address" class="field-error"></span></div>
+            <div class="checkout-actions"><a class="text-link" asp-action="AddToCart">← Quay lại giỏ hàng</a><button type="submit" class="button button-primary">Xác nhận đặt vé <span aria-hidden="true">→</span></button></div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

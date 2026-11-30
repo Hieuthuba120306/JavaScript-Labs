@@ -1,0 +1,11 @@
+bin/
+obj/
+publish/
+app.db
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
+*.user
+*.suo
+.vs/
+.DS_Store

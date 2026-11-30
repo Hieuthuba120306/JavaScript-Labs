@@ -1,0 +1,67 @@
+@model IEnumerable<_31241025394_DuongTrungHieu.Models.Movie>
+@{
+    ViewData["Title"] = "Phim đang chiếu";
+    var movies = Model?.Where(movie => !string.Equals(movie.Title?.Trim(), "Doraemon", StringComparison.OrdinalIgnoreCase)).OrderByDescending(movie => movie.Rated).ThenByDescending(movie => movie.ReleaseDate).ToList() ?? new List<_31241025394_DuongTrungHieu.Models.Movie>();
+    var featured = movies.FirstOrDefault();
+}
+
+<div class="cinema-page">
+    @if (featured != null)
+    {
+        <section class="hero-banner" aria-label="Phim nổi bật">
+            <div class="hero-art">
+                <img src="@(string.IsNullOrWhiteSpace(featured.PicturePath) ? "/images/no-image.jpg" : featured.PicturePath)" alt="Poster @featured.Title" />
+            </div>
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="live-dot"></span> HIEU CINEMA · TUYỂN CHỌN</p>
+                <h1>@featured.Title</h1>
+                <div class="hero-meta">
+                    <span class="rating">★ @featured.Rated.ToString("0.0")</span>
+                    <span>@(featured.GenreObj?.Name ?? featured.Genre)</span>
+                    <span>@featured.ReleaseDate.ToString("yyyy")</span>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(featured.Summary))
+                {
+                    <p class="hero-summary">@featured.Summary</p>
+                }
+                <div class="hero-actions">
+                    <a class="button button-primary" asp-controller="Movies" asp-action="AddToCart" asp-route-id="@featured.ID">Mua vé <span aria-hidden="true">→</span></a>
+                    <a class="button button-quiet" asp-controller="Movies" asp-action="Details" asp-route-id="@featured.ID">Chi tiết phim</a>
+                </div>
+            </div>
+            <span class="hero-index">01 <i>/ @movies.Count.ToString("00")</i></span>
+        </section>
+    }
+    <section class="catalog-section" id="catalog">
+        <div class="section-heading">
+            <div><p class="eyebrow">RẠP HIEU CINEMA</p><h2>Phim đang chiếu</h2></div>
+            <a class="text-link" asp-controller="Genres" asp-action="Index">Khám phá danh mục <span aria-hidden="true">→</span></a>
+        </div>
+        @if (movies.Count == 0)
+        {
+            <div class="empty-state"><h3>Chưa có phim để hiển thị</h3><p>Danh sách phim sẽ xuất hiện tại đây khi có dữ liệu.</p><a class="button button-primary" asp-action="Create">Thêm phim</a></div>
+        }
+        else
+        {
+            <div class="movie-grid">
+                @foreach (var item in movies)
+                {
+                    <article class="movie-card">
+                        <a class="poster-link" asp-action="Details" asp-route-id="@item.ID" aria-label="Xem chi tiết @item.Title">
+                            <img class="movie-poster" src="@(string.IsNullOrWhiteSpace(item.PicturePath) ? "/images/no-image.jpg" : item.PicturePath)" alt="Poster @item.Title" loading="lazy" />
+                            <span class="poster-rating">★ @item.Rated.ToString("0.0")</span>
+                            <span class="poster-open">Xem phim <b aria-hidden="true">↗</b></span>
+                        </a>
+                        <div class="movie-card-info">
+                            <div class="movie-title-row"><h3><a asp-action="Details" asp-route-id="@item.ID">@item.Title</a></h3><span class="movie-price">@item.Price.ToString("N0") đ</span></div>
+                            <p class="movie-meta">@(item.GenreObj?.Name ?? item.Genre) <span>·</span> @item.ReleaseDate.ToString("yyyy")</p>
+                            <a class="button button-primary button-buy" asp-action="AddToCart" asp-route-id="@item.ID">Mua vé</a>
+                            <div class="management-links"><a asp-action="Edit" asp-route-id="@item.ID">Sửa</a><a asp-action="Delete" asp-route-id="@item.ID">Xóa</a></div>
+                        </div>
+                    </article>
+                }
+            </div>
+            <div class="catalog-admin"><a class="text-link" asp-action="Create">+ Thêm phim mới</a></div>
+        }
+    </section>
+</div>

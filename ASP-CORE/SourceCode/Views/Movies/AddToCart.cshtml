@@ -1,0 +1,24 @@
+@model _31241025394_DuongTrungHieu.Models.HoaDon
+@{
+    ViewBag.Title = "Giỏ hàng";
+}
+<div class="cinema-page commerce-page">
+    <div class="section-heading commerce-heading"><div><p class="eyebrow">HIEU CINEMA</p><h1>Giỏ hàng</h1></div><a class="text-link" asp-action="Index">← Tiếp tục chọn phim</a></div>
+    @if (Model?.ChiTietHoaDons == null || !Model.ChiTietHoaDons.Any())
+    {
+        <div class="empty-state"><h2>Giỏ hàng đang trống</h2><p>Chọn một bộ phim để bắt đầu đặt vé.</p><a class="button button-primary" asp-action="Index">Khám phá phim</a></div>
+    }
+    else
+    {
+        <div class="cart-panel">
+            <div class="table-responsive"><table class="table cinema-table"><thead><tr><th>Số lượng</th><th>Phim</th><th class="text-end">Đơn giá</th><th class="text-end">Thành tiền</th><th></th></tr></thead><tbody>
+            @foreach (var line in Model.ChiTietHoaDons)
+            {
+                <tr><td>@line.SoLuong</td><td><a class="cart-movie-link" asp-action="Details" asp-route-id="@line.MaMovie">@line.MovieObj.Title</a></td><td class="text-end">@line.MovieObj.Price.ToString("N0") đ</td><td class="text-end">@((line.SoLuong * line.MovieObj.Price).ToString("N0")) đ</td><td class="text-end"><a class="remove-link" asp-action="RemoveFromCart" asp-route-maMovies="@line.MaMovie">Xóa</a></td></tr>
+            }
+            </tbody></table></div>
+            <div class="cart-total"><span>Tổng cộng</span><strong>@Model.TongTien.ToString("N0") đ</strong></div>
+            <div class="cart-actions"><a class="button button-quiet" asp-action="Index">Tiếp tục chọn phim</a><a class="button button-primary" asp-action="Checkout">Thanh toán <span aria-hidden="true">→</span></a></div>
+        </div>
+    }
+</div>
